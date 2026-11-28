@@ -20,7 +20,6 @@ import {
 import type { PagesData } from "@/content/defaults";
 import type { ServiceItem, TestimonialItem } from "@/types";
 import { ButtonLink } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
 import { ServiceIcon } from "@/components/ui/icons";
@@ -134,14 +133,8 @@ export function ServicesPreview({ data, services }: { data: Home["servicesPrevie
               </Link>
             </Reveal>
           ))}
-          <Reveal
-            delay={120}
-            className={cn(
-              "col-span-2",
-              // fill the remaining space in the last row of the 3-column grid
-              ["sm:col-span-3", "sm:col-span-2", "sm:col-span-1"][services.length % 3],
-            )}
-          >
+          {/* Always a full-width row: it needs room for its text and button at every breakpoint */}
+          <Reveal delay={120} className="col-span-2 sm:col-span-3">
             <div className="flex flex-col gap-5 rounded-2xl border border-brand-orange/40 bg-gradient-to-br from-[#fff3e8] to-brand-cream p-6 sm:flex-row sm:items-center sm:p-7">
               <span className="flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-brand-orange text-brand-orange">
                 <MessagesSquare className="size-7" strokeWidth={1.6} aria-hidden="true" />
